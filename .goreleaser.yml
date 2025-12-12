@@ -1,0 +1,107 @@
+# GoReleaser configuration
+# https://goreleaser.com/
+
+version: 2
+
+project_name: system-manager
+
+before:
+  hooks:
+    - go mod tidy
+    - go generate ./...
+
+builds:
+  - id: system-manager
+    main: ./cmd/server
+    binary: system-manager
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+      - -X main.version={{.Version}}
+      - -X main.commit={{.Commit}}
+      - -X main.date={{.Date}}
+      - -X main.builtBy=goreleaser
+
+archives:
+  - id: default
+    format: tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Version }}_
+      {{- .Os }}_
+      {{- if eq .Arch "amd64" }}x86_64
+      {{- else if eq .Arch "386" }}i386
+      {{- else }}{{ .Arch }}{{ end }}
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE.md
+      - CHANGELOG.md
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  name_template: "{{ incpatch .Version }}-next"
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - '^ci:'
+      - Merge pull request
+      - Merge branch
+  groups:
+    - title: 'Features'
+      regexp: '^feat:'
+      order: 0
+    - title: 'Bug Fixes'
+      regexp: '^fix:'
+      order: 1
+    - title: 'Performance'
+      regexp: '^perf:'
+      order: 2
+    - title: 'Refactor'
+      regexp: '^refactor:'
+      order: 3
+    - title: 'Other'
+      order: 999
+
+dockers:
+  - image_templates:
+      - "ghcr.io/paxeer-network/system-manager:{{ .Version }}"
+      - "ghcr.io/paxeer-network/system-manager:latest"
+    dockerfile: Dockerfile
+    build_flag_templates:
+      - "--pull"
+      - "--label=org.opencontainers.image.created={{.Date}}"
+      - "--label=org.opencontainers.image.title={{.ProjectName}}"
+      - "--label=org.opencontainers.image.revision={{.FullCommit}}"
+      - "--label=org.opencontainers.image.version={{.Version}}"
+      - "--platform=linux/amd64"
+
+release:
+  github:
+    owner: paxeer-network
+    name: system-manager
+  draft: false
+  prerelease: auto
+  mode: replace
+  header: |
+    ## System Manager {{ .Version }}
+  footer: |
+    **Full Changelog**: https://github.com/paxeer-network/system-manager/compare/{{ .PreviousTag }}...{{ .Tag }}

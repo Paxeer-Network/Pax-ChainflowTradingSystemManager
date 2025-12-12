@@ -1,0 +1,395 @@
+syntax = "proto3";
+
+package systemmanager.v1;
+
+option go_package = "github.com/chainflow/systemmanager/api/proto";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/struct.proto";
+
+// =============================================================================
+// SystemManager Service
+// =============================================================================
+
+service SystemManagerService {
+  // Config operations
+  rpc CreateConfig(CreateConfigRequest) returns (ConfigResponse);
+  rpc GetConfig(GetConfigRequest) returns (ConfigResponse);
+  rpc GetConfigByKey(GetConfigByKeyRequest) returns (ConfigResponse);
+  rpc ListConfigs(ListConfigsRequest) returns (ListConfigsResponse);
+  rpc UpdateConfig(UpdateConfigRequest) returns (ConfigResponse);
+  rpc DeleteConfig(DeleteConfigRequest) returns (DeleteConfigResponse);
+
+  // Feature flag operations
+  rpc CreateFlag(CreateFlagRequest) returns (FlagResponse);
+  rpc GetFlag(GetFlagRequest) returns (FlagResponse);
+  rpc GetFlagByKey(GetFlagByKeyRequest) returns (FlagResponse);
+  rpc ListFlags(ListFlagsRequest) returns (ListFlagsResponse);
+  rpc UpdateFlag(UpdateFlagRequest) returns (FlagResponse);
+  rpc DeleteFlag(DeleteFlagRequest) returns (DeleteFlagResponse);
+  rpc EvaluateFlag(EvaluateFlagRequest) returns (EvaluateFlagResponse);
+
+  // Feature flag override operations
+  rpc CreateOverride(CreateOverrideRequest) returns (OverrideResponse);
+  rpc ListOverrides(ListOverridesRequest) returns (ListOverridesResponse);
+  rpc DeleteOverride(DeleteOverrideRequest) returns (DeleteOverrideResponse);
+
+  // Service registry operations
+  rpc RegisterService(RegisterServiceRequest) returns (ServiceResponse);
+  rpc GetService(GetServiceRequest) returns (ServiceResponse);
+  rpc ListServices(ListServicesRequest) returns (ListServicesResponse);
+  rpc UpdateService(UpdateServiceRequest) returns (ServiceResponse);
+  rpc DeleteService(DeleteServiceRequest) returns (DeleteServiceResponse);
+  rpc RecordHealthCheck(RecordHealthCheckRequest) returns (HealthCheckResponse);
+  rpc GetHealthCheckHistory(GetHealthCheckHistoryRequest) returns (GetHealthCheckHistoryResponse);
+}
+
+// =============================================================================
+// Config Messages
+// =============================================================================
+
+enum ConfigScope {
+  CONFIG_SCOPE_UNSPECIFIED = 0;
+  CONFIG_SCOPE_GLOBAL = 1;
+  CONFIG_SCOPE_SERVICE = 2;
+  CONFIG_SCOPE_ENVIRONMENT = 3;
+  CONFIG_SCOPE_TENANT = 4;
+}
+
+enum ConfigType {
+  CONFIG_TYPE_UNSPECIFIED = 0;
+  CONFIG_TYPE_STRING = 1;
+  CONFIG_TYPE_INTEGER = 2;
+  CONFIG_TYPE_BOOLEAN = 3;
+  CONFIG_TYPE_JSON = 4;
+  CONFIG_TYPE_SECRET = 5;
+}
+
+message Config {
+  string id = 1;
+  string config_key = 2;
+  string config_value = 3;
+  ConfigType config_type = 4;
+  ConfigScope scope = 5;
+  optional string scope_identifier = 6;
+  optional string description = 7;
+  bool is_encrypted = 8;
+  bool is_sensitive = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+  optional string updated_by = 12;
+}
+
+message CreateConfigRequest {
+  string config_key = 1;
+  string config_value = 2;
+  ConfigType config_type = 3;
+  ConfigScope scope = 4;
+  optional string scope_identifier = 5;
+  optional string description = 6;
+  bool is_encrypted = 7;
+  bool is_sensitive = 8;
+  optional string updated_by = 9;
+}
+
+message GetConfigRequest {
+  string id = 1;
+}
+
+message GetConfigByKeyRequest {
+  string config_key = 1;
+  ConfigScope scope = 2;
+  optional string scope_identifier = 3;
+}
+
+message ListConfigsRequest {
+  optional ConfigScope scope = 1;
+  optional string scope_identifier = 2;
+  optional string config_key = 3;
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+message UpdateConfigRequest {
+  string id = 1;
+  optional string config_value = 2;
+  optional string description = 3;
+  optional bool is_sensitive = 4;
+  optional string updated_by = 5;
+}
+
+message DeleteConfigRequest {
+  string id = 1;
+}
+
+message ConfigResponse {
+  Config config = 1;
+}
+
+message ListConfigsResponse {
+  repeated Config configs = 1;
+  int32 total = 2;
+}
+
+message DeleteConfigResponse {
+  bool success = 1;
+}
+
+// =============================================================================
+// Feature Flag Messages
+// =============================================================================
+
+enum FlagType {
+  FLAG_TYPE_UNSPECIFIED = 0;
+  FLAG_TYPE_BOOLEAN = 1;
+  FLAG_TYPE_PERCENTAGE = 2;
+  FLAG_TYPE_WHITELIST = 3;
+  FLAG_TYPE_MULTIVARIATE = 4;
+}
+
+enum FlagStatus {
+  FLAG_STATUS_UNSPECIFIED = 0;
+  FLAG_STATUS_ACTIVE = 1;
+  FLAG_STATUS_PAUSED = 2;
+  FLAG_STATUS_ARCHIVED = 3;
+}
+
+message FeatureFlag {
+  string id = 1;
+  string flag_key = 2;
+  string display_name = 3;
+  optional string description = 4;
+  FlagType flag_type = 5;
+  FlagStatus status = 6;
+  google.protobuf.Value default_value = 7;
+  optional int32 rollout_percentage = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+  optional string created_by = 11;
+  optional string updated_by = 12;
+}
+
+message CreateFlagRequest {
+  string flag_key = 1;
+  string display_name = 2;
+  optional string description = 3;
+  FlagType flag_type = 4;
+  FlagStatus status = 5;
+  google.protobuf.Value default_value = 6;
+  optional int32 rollout_percentage = 7;
+  optional string created_by = 8;
+}
+
+message GetFlagRequest {
+  string id = 1;
+}
+
+message GetFlagByKeyRequest {
+  string flag_key = 1;
+}
+
+message ListFlagsRequest {
+  optional FlagStatus status = 1;
+  int32 limit = 2;
+  int32 offset = 3;
+}
+
+message UpdateFlagRequest {
+  string id = 1;
+  optional string display_name = 2;
+  optional string description = 3;
+  optional FlagStatus status = 4;
+  optional google.protobuf.Value default_value = 5;
+  optional int32 rollout_percentage = 6;
+  optional string updated_by = 7;
+}
+
+message DeleteFlagRequest {
+  string id = 1;
+}
+
+message EvaluateFlagRequest {
+  string flag_key = 1;
+  optional string target_type = 2;
+  optional string target_id = 3;
+  optional string user_id = 4;
+}
+
+message FlagResponse {
+  FeatureFlag flag = 1;
+}
+
+message ListFlagsResponse {
+  repeated FeatureFlag flags = 1;
+  int32 total = 2;
+}
+
+message DeleteFlagResponse {
+  bool success = 1;
+}
+
+message EvaluateFlagResponse {
+  string flag_key = 1;
+  google.protobuf.Value value = 2;
+  bool is_override = 3;
+  string reason = 4;
+}
+
+// =============================================================================
+// Feature Flag Override Messages
+// =============================================================================
+
+message FeatureFlagOverride {
+  string id = 1;
+  string feature_flag_id = 2;
+  string target_type = 3;
+  string target_id = 4;
+  google.protobuf.Value override_value = 5;
+  optional string reason = 6;
+  google.protobuf.Timestamp effective_from = 7;
+  optional google.protobuf.Timestamp effective_to = 8;
+  google.protobuf.Timestamp created_at = 9;
+}
+
+message CreateOverrideRequest {
+  string feature_flag_id = 1;
+  string target_type = 2;
+  string target_id = 3;
+  google.protobuf.Value override_value = 4;
+  optional string reason = 5;
+  optional google.protobuf.Timestamp effective_to = 6;
+}
+
+message ListOverridesRequest {
+  string feature_flag_id = 1;
+}
+
+message DeleteOverrideRequest {
+  string id = 1;
+}
+
+message OverrideResponse {
+  FeatureFlagOverride override = 1;
+}
+
+message ListOverridesResponse {
+  repeated FeatureFlagOverride overrides = 1;
+}
+
+message DeleteOverrideResponse {
+  bool success = 1;
+}
+
+// =============================================================================
+// Service Registry Messages
+// =============================================================================
+
+enum ServiceStatus {
+  SERVICE_STATUS_UNSPECIFIED = 0;
+  SERVICE_STATUS_HEALTHY = 1;
+  SERVICE_STATUS_DEGRADED = 2;
+  SERVICE_STATUS_UNHEALTHY = 3;
+  SERVICE_STATUS_UNKNOWN = 4;
+}
+
+message Service {
+  string id = 1;
+  string service_name = 2;
+  string display_name = 3;
+  optional string description = 4;
+  optional string version = 5;
+  string environment = 6;
+  optional string base_url = 7;
+  optional string health_check_url = 8;
+  bool is_critical = 9;
+  google.protobuf.Timestamp created_at = 10;
+  google.protobuf.Timestamp updated_at = 11;
+}
+
+message HealthCheck {
+  string id = 1;
+  string service_id = 2;
+  ServiceStatus status = 3;
+  optional int32 response_time = 4;
+  optional int32 status_code = 5;
+  optional string error_message = 6;
+  google.protobuf.Timestamp checked_at = 7;
+  optional string additional_info = 8;
+}
+
+message ServiceWithHealth {
+  Service service = 1;
+  optional HealthCheck health_check = 2;
+}
+
+message RegisterServiceRequest {
+  string service_name = 1;
+  string display_name = 2;
+  optional string description = 3;
+  optional string version = 4;
+  string environment = 5;
+  optional string base_url = 6;
+  optional string health_check_url = 7;
+  bool is_critical = 8;
+}
+
+message GetServiceRequest {
+  string id = 1;
+}
+
+message ListServicesRequest {
+  optional string environment = 1;
+  optional ServiceStatus status = 2;
+  optional bool is_critical = 3;
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+message UpdateServiceRequest {
+  string id = 1;
+  optional string display_name = 2;
+  optional string description = 3;
+  optional string version = 4;
+  optional string base_url = 5;
+  optional string health_check_url = 6;
+  optional bool is_critical = 7;
+}
+
+message DeleteServiceRequest {
+  string id = 1;
+}
+
+message RecordHealthCheckRequest {
+  string service_id = 1;
+  ServiceStatus status = 2;
+  optional int32 response_time = 3;
+  optional int32 status_code = 4;
+  optional string error_message = 5;
+  optional string additional_info = 6;
+}
+
+message GetHealthCheckHistoryRequest {
+  string service_id = 1;
+  int32 limit = 2;
+}
+
+message ServiceResponse {
+  Service service = 1;
+}
+
+message ListServicesResponse {
+  repeated ServiceWithHealth services = 1;
+  int32 total = 2;
+}
+
+message DeleteServiceResponse {
+  bool success = 1;
+}
+
+message HealthCheckResponse {
+  HealthCheck health_check = 1;
+}
+
+message GetHealthCheckHistoryResponse {
+  repeated HealthCheck health_checks = 1;
+}

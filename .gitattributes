@@ -1,0 +1,92 @@
+## GITATTRIBUTES FOR GO PROJECTS
+#
+# These settings are for Go projects.
+#
+# Details per file setting:
+#   text    These files should be normalized (i.e. convert CRLF to LF).
+#   binary  These files are binary and should be left untouched.
+######################################################################
+
+# Auto detect
+*                 text=auto
+
+# Source code
+*.go              text diff=golang
+*.sql             text
+*.sh              text eol=lf
+*.bash            text eol=lf
+*.bat             text eol=crlf
+*.cmd             text eol=crlf
+*.ps1             text eol=crlf
+
+# Documentation
+*.md              text diff=markdown
+*.txt             text
+*.csv             text
+AUTHORS           text
+CHANGELOG         text
+CHANGES           text
+CONTRIBUTING      text
+COPYING           text
+copyright         text
+*COPYRIGHT*       text
+INSTALL           text
+license           text
+LICENSE           text
+NEWS              text
+readme            text
+*README*          text
+TODO              text
+
+# Configs
+*.cnf             text
+*.conf            text
+*.config          text
+.editorconfig     text
+.env              text
+.gitattributes    text
+.gitconfig        text
+.gitignore        text
+*.json            text
+*.toml            text
+*.yaml            text
+*.yml             text
+Makefile          text
+makefile          text
+Dockerfile        text
+
+# Graphics
+*.ai              binary
+*.bmp             binary
+*.eps             binary
+*.gif             binary
+*.ico             binary
+*.jng             binary
+*.jp2             binary
+*.jpg             binary
+*.jpeg            binary
+*.png             binary
+*.svg             text
+*.tif             binary
+*.tiff            binary
+*.webp            binary
+
+# Archives
+*.7z              binary
+*.gz              binary
+*.jar             binary
+*.rar             binary
+*.tar             binary
+*.zip             binary
+
+# Executables
+*.exe             binary
+*.pyc             binary
+
+# Go specific
+go.mod            text
+go.sum            text -diff
+*.pb.go           linguist-generated=true
+
+# Prevents massive diffs from vendored dependencies
+vendor/**         linguist-vendored

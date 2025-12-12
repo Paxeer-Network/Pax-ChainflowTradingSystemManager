@@ -1,0 +1,15 @@
+# Default owners for everything in the repo
+* @paxeer-network/backend-team
+
+# API related files
+/api/ @paxeer-network/backend-team
+/internal/api/ @paxeer-network/backend-team
+
+# Infrastructure
+/Dockerfile @paxeer-network/devops-team
+/docker-compose*.yml @paxeer-network/devops-team
+/.github/workflows/ @paxeer-network/devops-team
+
+# Documentation
+*.md @paxeer-network/docs-team
+/docs/ @paxeer-network/docs-team

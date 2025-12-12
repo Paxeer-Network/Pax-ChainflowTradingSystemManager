@@ -1,0 +1,62 @@
+# .dockerignore file for Go project
+
+# Build artifacts
+bin/
+dist/
+build/
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Git directory
+.git/
+.gitignore
+.gitattributes
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env.production
+
+# Log files
+*.log
+logs/
+
+# Test files
+*_test.go
+coverage/
+coverage.out
+coverage.html
+
+# Documentation (optional, remove if needed in container)
+docs/
+*.md
+!README.md
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+
+# Development tools
+.pre-commit-config.yaml
+.golangci.yml
+.goreleaser.yml
+
+# Temporary files
+*.tmp
+tmp/
+temp/
+
+# OS specific
+.DS_Store
+Thumbs.db
