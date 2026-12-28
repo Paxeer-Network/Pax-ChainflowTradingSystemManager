@@ -40,7 +40,7 @@ const (
 // NewValidationError creates a validation error
 func NewValidationError(detail string, metadata map[string]interface{}) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/validation",
+		Type:      "https://docs.chainflowtrading.com/errors/validation",
 		Title:     "Validation Error",
 		Status:    http.StatusBadRequest,
 		Detail:    detail,
@@ -52,7 +52,7 @@ func NewValidationError(detail string, metadata map[string]interface{}) *Problem
 // NewNotFoundError creates a not found error
 func NewNotFoundError(resource, id string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/not-found",
+		Type:      "https://docs.chainflowtrading.com/errors/not-found",
 		Title:     "Resource Not Found",
 		Status:    http.StatusNotFound,
 		Detail:    fmt.Sprintf("%s with id '%s' not found", resource, id),
@@ -67,7 +67,7 @@ func NewNotFoundError(resource, id string) *ProblemDetails {
 // NewConflictError creates a conflict error
 func NewConflictError(detail string, metadata map[string]interface{}) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/conflict",
+		Type:      "https://docs.chainflowtrading.com/errors/conflict",
 		Title:     "Resource Conflict",
 		Status:    http.StatusConflict,
 		Detail:    detail,
@@ -79,7 +79,7 @@ func NewConflictError(detail string, metadata map[string]interface{}) *ProblemDe
 // NewUnauthorizedError creates an unauthorized error
 func NewUnauthorizedError(detail string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/unauthorized",
+		Type:      "https://docs.chainflowtrading.com/errors/unauthorized",
 		Title:     "Unauthorized",
 		Status:    http.StatusUnauthorized,
 		Detail:    detail,
@@ -90,7 +90,7 @@ func NewUnauthorizedError(detail string) *ProblemDetails {
 // NewForbiddenError creates a forbidden error
 func NewForbiddenError(detail string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/forbidden",
+		Type:      "https://docs.chainflowtrading.com/errors/forbidden",
 		Title:     "Forbidden",
 		Status:    http.StatusForbidden,
 		Detail:    detail,
@@ -101,7 +101,7 @@ func NewForbiddenError(detail string) *ProblemDetails {
 // NewInternalError creates an internal server error
 func NewInternalError(detail string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/internal",
+		Type:      "https://docs.chainflowtrading.com/errors/internal",
 		Title:     "Internal Server Error",
 		Status:    http.StatusInternalServerError,
 		Detail:    detail,
@@ -112,7 +112,7 @@ func NewInternalError(detail string) *ProblemDetails {
 // NewBadRequestError creates a bad request error
 func NewBadRequestError(detail string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/bad-request",
+		Type:      "https://docs.chainflowtrading.com/errors/bad-request",
 		Title:     "Bad Request",
 		Status:    http.StatusBadRequest,
 		Detail:    detail,
@@ -123,7 +123,7 @@ func NewBadRequestError(detail string) *ProblemDetails {
 // NewServiceUnavailableError creates a service unavailable error
 func NewServiceUnavailableError(detail string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/service-unavailable",
+		Type:      "https://docs.chainflowtrading.com/errors/service-unavailable",
 		Title:     "Service Unavailable",
 		Status:    http.StatusServiceUnavailable,
 		Detail:    detail,
@@ -134,7 +134,7 @@ func NewServiceUnavailableError(detail string) *ProblemDetails {
 // NewIdempotencyError creates an idempotency conflict error
 func NewIdempotencyError(detail string) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/idempotency",
+		Type:      "https://docs.chainflowtrading.com/errors/idempotency",
 		Title:     "Idempotency Conflict",
 		Status:    http.StatusConflict,
 		Detail:    detail,
@@ -145,7 +145,7 @@ func NewIdempotencyError(detail string) *ProblemDetails {
 // NewRateLimitError creates a rate limit error
 func NewRateLimitError(detail string, metadata map[string]interface{}) *ProblemDetails {
 	return &ProblemDetails{
-		Type:      "https://docs.chainflow.com/errors/rate-limit",
+		Type:      "https://docs.chainflowtrading.com/errors/rate-limit",
 		Title:     "Rate Limit Exceeded",
 		Status:    http.StatusTooManyRequests,
 		Detail:    detail,

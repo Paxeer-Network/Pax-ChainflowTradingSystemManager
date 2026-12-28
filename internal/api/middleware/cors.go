@@ -11,7 +11,7 @@ func CORS() func(next http.Handler) http.Handler {
 		AllowedOrigins: []string{
 			"http://localhost:3000",
 			"http://localhost:3001",
-			"https://*.chainflow.com",
+			"https://*.chainflowtrading.com",
 		},
 		AllowedMethods: []string{
 			http.MethodGet,
